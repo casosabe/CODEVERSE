@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: arcadia-juego
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class gthread --threads 100 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_PATH
+        value: /var/data/mundo_comandos.db
+      - key: SECRET_KEY
+        generateValue: true
+    disk:
+      name: arcadia-data
+      mountPath: /var/data
+      sizeGB: 1
